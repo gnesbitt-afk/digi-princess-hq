@@ -277,9 +277,9 @@
       clip-path: polygon(25% 20%, 45% 10%, 68% 15%, 85% 28%, 95% 48%, 90% 72%, 75% 88%, 25% 88%, 10% 72%, 5% 48%, 15% 28%);
     }
 
-    /* Stamped Page-Scoped Stickers */
+   /* Stamped Page-Scoped Stickers */
     .stamped-sticker {
-      position: fixed;
+      position: absolute;
       z-index: 45;
       cursor: grab;
       user-select: none;
@@ -290,23 +290,35 @@
       cursor: grabbing;
       filter: drop-shadow(0 6px 8px rgba(0,0,0,0.28));
     }
+    .stamped-sticker.selected {
+      outline: 2px dashed var(--ink-black);
+      outline-offset: 4px;
+      border-radius: 10px;
+      z-index: 60;
+    }
     .stamped-sticker .sticker-controls {
       display: none;
       position: absolute;
-      top: -26px;
+      bottom: 100%;
       left: 50%;
       transform: translateX(-50%);
+      padding-bottom: 6px;
+      z-index: 65;
+    }
+    .stamped-sticker .sticker-controls-inner {
+      display: flex;
+      align-items: center;
       background: var(--card-white);
-      border: 1.5px solid var(--ink-black);
-      border-radius: 8px;
-      padding: 2px 5px;
-      gap: 4px;
+      border: 2px solid var(--ink-black);
+      border-radius: 10px;
+      padding: 3px 6px;
+      gap: 6px;
       white-space: nowrap;
       box-shadow: 2px 2px 0 var(--ink-black);
     }
     .stamped-sticker:hover .sticker-controls,
     .stamped-sticker.selected .sticker-controls {
-      display: flex;
+      display: block;
     }
 
     /* Confetti Canvas */
